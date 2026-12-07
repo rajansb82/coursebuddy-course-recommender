@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎓 CourseBuddy
+#  CourseBuddy
 
 **An AI-powered course recommendation web app.**
 Pick a career goal and your skill level — get personalised course suggestions instantly.
@@ -16,27 +16,23 @@ Pick a career goal and your skill level — get personalised course suggestions 
 
 ---
 
-## ✨ Features
+##  Features
 
-- 🎯 **Goal-based recommendations** – choose from 28 career goals (Web Development, Data Scientist, DevOps Engineer, UI/UX Designer, and more)
-- 📊 **Level-aware** – Beginner, Intermediate or Advanced
-- 🤖 **ML-powered ranking** – TF-IDF + cosine similarity with exact-match boosts
-- ⚡ **REST API** – clean JSON endpoints, CORS enabled
-- ▶️ **One-click learning** – each course links to a relevant YouTube tutorial
-- 📱 **Responsive UI** – modern, animated interface with no frontend framework needed
-- ✅ **Tested** – pytest suite for the API
-- 🐳 **Docker ready**
-
-## 🖼️ Screenshots
-
-> Add your screenshots here after running the app, e.g. `docs/home.png` and `docs/results.png`.
+-  **Goal-based recommendations** – choose from 28 career goals (Web Development, Data Scientist, DevOps Engineer, UI/UX Designer, and more)
+-  **Level-aware** – Beginner, Intermediate or Advanced
+-  **ML-powered ranking** – TF-IDF + cosine similarity with exact-match boosts
+-  **REST API** – clean JSON endpoints, CORS enabled
+-  **One-click learning** – each course links to a relevant YouTube tutorial
+-  **Responsive UI** – modern, animated interface with no frontend framework needed
+-  **Tested** – pytest suite for the API
+-  **Docker ready**
 
 ```md
 ![Home](docs/home.png)
 ![Results](docs/results.png)
 ```
 
-## 🧰 Tech Stack
+## Tech Stack
 
 | Layer      | Technology |
 |------------|------------|
@@ -46,7 +42,7 @@ Pick a career goal and your skill level — get personalised course suggestions 
 | Testing    | pytest |
 | Deployment | Gunicorn, Docker |
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 coursebuddy/
@@ -69,7 +65,7 @@ coursebuddy/
 └── README.md
 ```
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -157,7 +153,7 @@ curl -X POST http://localhost:5000/api/recommend \
 
 Errors return `400` with `{"error": "message"}`.
 
-## 🧠 How the Recommender Works
+##  How the Recommender Works
 
 1. Each course's **title, skill, career goal and description** are merged into one text field.
 2. A **character n-gram TF-IDF** vectoriser converts the text into vectors, so "development" still matches "developer".
@@ -168,7 +164,7 @@ Errors return `400` with `{"error": "message"}`.
    - adjacent level: **+0.1**
 5. Duplicates are removed by title and the **top N** courses are returned.
 
-## ➕ Adding Your Own Courses
+##  Adding Your Own Courses
 
 1. Add rows to `backend/data/courses.csv`:
    ```csv
@@ -178,14 +174,14 @@ Errors return `400` with `{"error": "message"}`.
 2. Retrain the model: `python train_model.py`
 3. Restart the server.
 
-## 🌐 Deployment
+##  Deployment
 
 - **Single server (easiest):** deploy the `backend` folder to Render, Railway or Heroku with
   `gunicorn 'app:create_app()'` as the start command.
 - **Separate frontend:** host `frontend/` on Netlify / GitHub Pages and set
   `window.API_BASE_URL` in `frontend/js/config.js` to your backend URL.
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] User accounts and saved courses
 - [ ] Real course links (Coursera, Udemy, edX)
@@ -193,7 +189,7 @@ Errors return `400` with `{"error": "message"}`.
 - [ ] Larger dataset and sentence-embedding model
 - [ ] Dark mode
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome!
 
@@ -203,14 +199,9 @@ Contributions are welcome!
 4. Push: `git push origin feature/your-feature`
 5. Open a Pull Request
 
-## 📄 License
+##  License
 
 Distributed under the MIT License. See `LICENSE` for details.
 
-## 👤 Author
-
-**Your Name** – [GitHub](https://github.com/<your-username>)
-
----
 
 <div align="center">Made with ❤️ to help learners find the right path. ⭐ Star the repo if you like it!</div>
