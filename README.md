@@ -1,196 +1,230 @@
 
+# 🎓 CourseBuddy – AI-Powered Course Recommendation Platform
 
-#  CourseBuddy
+**Find the right course. Build your skills. Shape your future.**
 
-**An AI-powered course recommendation web app.**
+CourseBuddy is an intelligent course recommendation platform designed to help learners discover relevant courses based on their career goals and current skill levels.
+
+The platform combines Machine Learning-based recommendation techniques with a responsive web interface to provide personalized learning suggestions. Users can select a career goal and experience level to receive ranked course recommendations, explore course details, and access relevant YouTube tutorials.
+
+CourseBuddy also supports a standalone frontend experience with precomputed recommendations, allowing users to explore courses without running a backend server.
+
 ---
 
-##  Features
+## ✨ Key Features
 
--  **Goal-based recommendations** – choose from 28 career goals (Web Development, Data Scientist, DevOps Engineer, UI/UX Designer, and more)
--  **Level-aware** – Beginner, Intermediate or Advanced
--  **ML-powered ranking** – TF-IDF + cosine similarity with exact-match boosts
--  **REST API** – clean JSON endpoints, CORS enabled
--  **One-click learning** – each course links to a relevant YouTube tutorial
--  **Responsive UI** – modern, animated interface with no frontend framework needed
--  **Tested** – pytest suite for the API
--  **Docker ready**
+- **Goal-Based Recommendations:** Choose from 28 career goals, including Web Developer, Data Scientist, AI Engineer, DevOps Engineer, UI/UX Designer, Cybersecurity, and more.
+- **Level-Aware Learning:** Get recommendations based on Beginner, Intermediate, or Advanced skill levels.
+- **Machine Learning Integration:** Uses TF-IDF vectorization and cosine similarity to rank relevant courses.
+- **Smart Ranking:** Combines similarity scores with exact career-goal and skill-level matching boosts.
+- **Course Information:** Displays course titles, descriptions, skills, duration, ratings, and difficulty levels.
+- **YouTube Integration:** Explore relevant video tutorials through verified YouTube video mappings and intelligent search fallback.
+- **Responsive Interface:** Modern interface with animations, gradient backgrounds, interactive buttons, and smooth scrolling.
+- **REST API:** Flask-powered JSON endpoints with CORS support.
+- **Standalone Mode:** Precomputed recommendations allow the frontend to work independently without a backend.
+- **Automated Testing:** API testing using pytest.
+- **Docker Support:** Containerized deployment support.
 
-```md
-![Home](docs/home.png)
-![Results](docs/results.png)
-```
+---
 
-## Tech Stack
+## 🛠️ Technology Stack
 
-| Layer      | Technology |
-|------------|------------|
-| Frontend   | HTML5, CSS3, Vanilla JavaScript |
-| Backend    | Python, Flask, Flask-CORS |
-| ML / Data  | scikit-learn (TF-IDF), pandas, NumPy |
-| Testing    | pytest |
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend | Python, Flask, Flask-CORS |
+| Machine Learning | Scikit-learn, TF-IDF, Cosine Similarity |
+| Data Processing | Pandas, NumPy |
+| Recommendation Engine | TF-IDF Vectorization and Ranking |
+| Testing | Pytest |
 | Deployment | Gunicorn, Docker |
+| Version Control | Git and GitHub |
+| Learning Resources | YouTube Integration |
 
-##  Project Structure
+---
 
-```
-coursebuddy/
+## 🧠 How CourseBuddy Works
+
+CourseBuddy uses a content-based recommendation approach to identify courses relevant to the learner's career interests.
+
+### Recommendation Process
+
+1. **Select Career Goal:** The user chooses a preferred career path.
+2. **Choose Skill Level:** The user selects Beginner, Intermediate, or Advanced.
+3. **Text Processing:** Course titles, descriptions, skills, and career goals are combined into a text representation.
+4. **TF-IDF Vectorization:** Text data is converted into numerical vectors using TF-IDF.
+5. **Cosine Similarity:** The system calculates similarity between the user's selected goal and available courses.
+6. **Smart Score Boosting:** Additional scores are applied to exact career-goal and skill-level matches.
+7. **Course Ranking:** Courses are ranked according to their relevance scores.
+8. **Display Recommendations:** The most relevant courses are displayed with their details and learning resources.
+
+### Recommendation Scoring
+
+The recommendation engine applies additional scoring boosts:
+
+| Matching Criteria | Score Boost |
+|---|---:|
+| Exact Career Goal Match | +1.0 |
+| Same Skill Level | +0.5 |
+| Adjacent Skill Level | +0.1 |
+
+The final ranking combines cosine similarity with these additional matching scores.
+
+---
+
+## 🖥️ Application Modes
+
+CourseBuddy supports two ways of accessing its recommendation experience.
+
+### 1. Full-Stack Mode
+
+The Flask backend provides the recommendation API and serves the frontend. The ML recommendation engine processes course data and returns ranked results.
+
+Main components:
+- Flask REST API
+- TF-IDF recommendation engine
+- Course dataset
+- Model training and inference
+- Frontend integration
+
+### 2. Standalone Frontend Mode
+
+The standalone version uses a single `coursebuddy.html` file containing HTML, CSS, JavaScript, and precomputed recommendation data.
+
+Features:
+- No backend required.
+- No npm installation.
+- No API keys.
+- No external framework dependencies.
+- Works directly in a modern web browser.
+
+The precomputed recommendations were generated using the same TF-IDF and cosine-similarity scoring approach as the Flask recommendation engine.
+
+---
+
+## 📸 Screenshots
+
+Add your project screenshots inside the `<img width="1510" height="722" alt="WhatsApp Image 2026-12-08 at 4 50 52 PM" src="https://github.com/user-attachments/assets/57c2fbf3-0d10-4ffb-95bc-1107cf148ab8" />
+` folder.
+
+## 📂 Project Structure
+
+```text
+CourseBuddy/
+│
 ├── backend/
-│   ├── app.py                 # Flask API (also serves the frontend)
-│   ├── recommender.py         # TF-IDF recommendation engine
-│   ├── train_model.py         # Builds course_recommendation_model.pkl
-│   ├── test_api.py            # API tests
+│   ├── app.py
+│   ├── recommender.py
+│   ├── train_model.py
+│   ├── test_api.py
 │   ├── requirements.txt
-│   └── data/
-│       └── courses.csv        # Course dataset (110 courses)
+│   
+│  
+│       
+│
 ├── frontend/
 │   ├── index.html
-│   ├── css/style.css
+│   ├── css/
+│   │   └── style.css
+│   │
 │   └── js/
-│       ├── app.js             # UI logic + API calls
-│       └── config.js          # API base URL
+│       ├── app.js
+│       └── config.js
+│
+├── coursebuddy.html
 ├── Dockerfile
 ├── .gitignore
 └── README.md
 ```
 
-##  Getting Started
+## 🌐 Running the Standalone Version
 
-### Prerequisites
+The standalone version does not require Python, Flask, or any backend configuration.
 
-- Python 3.10 or newer
-- pip
+1. Download or clone the repository.
+2. Locate `coursebuddy.html`.
+3. Open the file using any modern web browser.
+4. Select your career goal.
+5. Choose your learning level.
+6. Click the Recommend Courses button.
+7. Explore the recommended courses and YouTube tutorials.
 
-### Installation
+---
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/coursebuddy.git
-cd coursebuddy/backend
-
-# 2. Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. (Optional) Pre-build the model – it is built automatically if missing
-python train_model.py
-
-# 5. Start the app
-python app.py
-```
-
-Open **http://localhost:5000** in your browser. Flask serves both the API and the UI.
-
-### Run the tests
-
-```bash
-cd backend
-python -m pytest -q
-```
-
-### Run with Docker
-
-```bash
-docker build -t coursebuddy .
-docker run -p 5000:5000 coursebuddy
-```
-
-## 🔌 API Reference
-
-Base URL: `http://localhost:5000`
+### Available Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET`  | `/api/health`    | Health check and number of courses loaded |
-| `GET`  | `/api/goals`     | List of selectable career goals |
-| `GET`  | `/api/levels`    | `Beginner`, `Intermediate`, `Advanced` |
-| `POST` | `/api/recommend` | Get recommendations (JSON body) |
-| `GET`  | `/api/recommend?goal=...&level=...` | Get recommendations (query string) |
-
-### Example request
-
-```bash
-curl -X POST http://localhost:5000/api/recommend \
-  -H "Content-Type: application/json" \
-  -d '{"goal": "Data Analyst", "level": "Beginner", "top_n": 3}'
-```
-
-### Example response
-
-```json
-{
-  "goal": "Data Analyst",
-  "level": "Beginner",
-  "count": 3,
-  "courses": [
-    {
-      "title": "SQL Basics",
-      "description": "SQL is important for working with databases",
-      "level": "Beginner",
-      "skill": "SQL",
-      "career_goal": "Data Analyst",
-      "duration": "4 Weeks",
-      "rating": "4.5",
-      "score": 2.0235
-    }
-  ]
-}
-```
-
-Errors return `400` with `{"error": "message"}`.
-
-##  How the Recommender Works
-
-1. Each course's **title, skill, career goal and description** are merged into one text field.
-2. A **character n-gram TF-IDF** vectoriser converts the text into vectors, so "development" still matches "developer".
-3. The user's goal (plus related keywords for broad goals) is vectorised and compared to every course using **cosine similarity**.
-4. Score boosts are added:
-   - exact career-goal match: **+1.0**
-   - same level: **+0.5**
-   - adjacent level: **+0.1**
-5. Duplicates are removed by title and the **top N** courses are returned.
-
-##  Adding Your Own Courses
-
-1. Add rows to `backend/data/courses.csv`:
-   ```csv
-   title,description,level,skill,career_goal,duration,rating
-   Rust Basics,Learn systems programming with Rust,Beginner,Rust,Backend Developer,6 Weeks,4.7
-   ```
-2. Retrain the model: `python train_model.py`
-3. Restart the server.
-
-##  Deployment
-
-- **Single server (easiest):** deploy the `backend` folder to Render, Railway or Heroku with
-  `gunicorn 'app:create_app()'` as the start command.
-- **Separate frontend:** host `frontend/` on Netlify / GitHub Pages and set
-  `window.API_BASE_URL` in `frontend/js/config.js` to your backend URL.
-
-## Roadmap
-
-- [ ] User accounts and saved courses
-- [ ] Real course links (Coursera, Udemy, edX)
-- [ ] Search and filters (duration, rating)
-- [ ] Larger dataset and sentence-embedding model
-- [ ] Dark mode
-
-##  Contributing
-
-Contributions are welcome!
-
-1. Fork the repo
-2. Create a branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "Add your feature"`
-4. Push: `git push origin feature/your-feature`
-5. Open a Pull Request
-
-##  License
-
-No license specified. Add one here if you plan to share or distribute this project.
+|---|---|---|
+| GET | `/api/health` | Check API status and available courses |
+| GET | `/api/goals` | Retrieve available career goals |
+| GET | `/api/levels` | Retrieve available skill levels |
+| POST | `/api/recommend` | Get personalized course recommendations |
+| GET | `/api/recommend?goal=...&level=...` | Get recommendations using query parameters |
 
 
-<div align="center">Made with ❤️ to help learners find the right path. ⭐ Star the repo if you like it!</div>
+## ▶️ YouTube Learning Integration
+
+CourseBuddy connects learners with relevant video tutorials.
+
+The standalone frontend supports two matching methods:
+
+**1. Verified Video Mapping**
+
+A predefined `VIDEO_MAP` contains selected topics mapped to verified freeCodeCamp tutorial video IDs.
+
+**2. Smart YouTube Search**
+
+For topics without a verified mapping, the application generates a YouTube search URL using the course title and skill.
+
+This helps learners discover relevant tutorials even for specialized topics.
+
+---
+
+
+## 🔭 Future Enhancements
+
+- [ ] User registration and authentication.
+- [ ] Save and bookmark recommended courses.
+- [ ] Integration with Coursera, Udemy, and edX.
+- [ ] Advanced course search and filtering.
+- [ ] Larger and continuously updated course dataset.
+- [ ] Sentence embeddings for improved semantic recommendations.
+- [ ] Personalized learning progress tracking.
+- [ ] AI-powered learning assistant.
+- [ ] Dark mode.
+- [ ] Enhanced recommendation analytics.
+
+---
+## 📄 License
+
+No license has currently been specified.
+
+A suitable open-source license can be added if the project is intended for public distribution.
+
+---
+
+## 👨‍💻 Project Information
+
+**Project Name:** CourseBuddy
+
+**Category:** Artificial Intelligence / Machine Learning / Web Development
+
+**Core Concept:** Personalized Course Recommendation System
+
+**Machine Learning Approach:** Content-Based Filtering using TF-IDF and Cosine Similarity
+
+**Development:** HCLTech Amplified – Season 1
+
+---
+
+<div align="center">
+
+### 🎓 CourseBuddy
+
+**Find the right course. Build your future.**
+
+Made with ❤️ for smarter learning.
+
+⭐ If you find this project useful, consider giving it a star!
+
+</div>
