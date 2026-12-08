@@ -1,19 +1,8 @@
-<div align="center">
+
 
 #  CourseBuddy
 
 **An AI-powered course recommendation web app.**
-Pick a career goal and your skill level — get personalised course suggestions instantly.
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?logo=scikitlearn&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-CSS3-E34F26?logo=html5&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-green)
-
-</div>
-
 ---
 
 ##  Features
@@ -201,7 +190,7 @@ Contributions are welcome!
 
 ##  License
 
-Distributed under the MIT License. See `LICENSE` for details.
+No license specified. Add one here if you plan to share or distribute this project.
 
 
 <div align="center">Made with ❤️ to help learners find the right path. ⭐ Star the repo if you like it!</div>
