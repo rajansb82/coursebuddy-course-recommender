@@ -102,11 +102,6 @@ The precomputed recommendations were generated using the same TF-IDF and cosine-
 
 ---
 
-## 📸 Screenshots
-
-Add your project screenshots inside the `<img width="1510" height="722" alt="WhatsApp Image 2026-12-08 at 4 50 52 PM" src="https://github.com/user-attachments/assets/57c2fbf3-0d10-4ffb-95bc-1107cf148ab8" />
-` folder.
-
 ## 📂 Project Structure
 
 ```text
